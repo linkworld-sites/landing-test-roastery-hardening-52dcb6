@@ -1,0 +1,1392 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><style id='brand'>:root{
+  --bg:#0b0b0c; --surface:#141417; --surface-2:#1c1c21;
+  --fg:#f5f5f7; --fg-muted:#a1a1aa; --border:#26262b;
+  --accent:#3b82f6; --accent-fg:#fff; --radius:14px; --maxw:1100px;
+  --font:'Inter',system-ui,-apple-system,Segoe UI,sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--font);background:var(--bg);color:var(--fg);line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.container{max-width:var(--maxw);margin:0 auto;padding:0 24px}
+.section{padding:96px 0}
+.hero{padding:140px 0 90px;text-align:center}
+h1{font-size:clamp(2.5rem,6vw,4.5rem);line-height:1.05;letter-spacing:-.02em}
+h2{font-size:clamp(1.8rem,4vw,2.8rem);letter-spacing:-.01em}
+.muted{color:var(--fg-muted)}
+.btn{display:inline-flex;align-items:center;gap:8px;background:var(--accent);color:var(--accent-fg);padding:14px 28px;border-radius:var(--radius);font-weight:600;text-decoration:none;border:0;cursor:pointer;transition:transform .15s ease,opacity .15s ease}
+.btn:hover{transform:translateY(-2px);opacity:.92}
+.btn-ghost{background:transparent;color:var(--fg);border:1px solid var(--border)}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:28px}
+.grid{display:grid;gap:24px}
+@media(max-width:640px){.section{padding:64px 0}.hero{padding:96px 0 64px}}
+</style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Terrain Coffee — Single Origin Subscriptions</title>
+<style>
+  /* ── Brand overrides & custom properties ── */
+  :root {
+    --bg: #0f0d0b;
+    --surface: #1a1612;
+    --fg: #f0e8d8;
+    --fg-muted: #9e8f7a;
+    --accent: #c8773a;
+    --accent-dark: #a35e27;
+    --accent-light: #e8a060;
+    --border: #2e2820;
+    --radius: 10px;
+    --font-serif: 'Georgia', 'Times New Roman', serif;
+    --font-sans: 'Helvetica Neue', Arial, sans-serif;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--fg);
+    font-family: var(--font-sans);
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  /* ── Utility reset for injected classes ── */
+  .container { max-width: 1140px; margin: 0 auto; padding: 0 24px; }
+  .section { padding: 96px 0; }
+  .muted { color: var(--fg-muted); }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    padding: 20px 0;
+    background: transparent;
+    transition: background 0.4s, backdrop-filter 0.4s, border-bottom 0.4s;
+  }
+  nav.scrolled {
+    background: rgba(15, 13, 11, 0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .nav-logo {
+    font-family: var(--font-serif);
+    font-size: 1.35rem;
+    letter-spacing: 0.08em;
+    color: var(--fg);
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .nav-logo-mark {
+    width: 32px; height: 32px;
+    background: var(--accent);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.75rem;
+    font-weight: bold;
+    color: #fff;
+    flex-shrink: 0;
+  }
+  .nav-links {
+    display: flex;
+    align-items: center;
+    gap: 32px;
+    list-style: none;
+  }
+  .nav-links a {
+    color: var(--fg-muted);
+    text-decoration: none;
+    font-size: 0.875rem;
+    letter-spacing: 0.04em;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--fg); }
+  .nav-cta {
+    background: var(--accent);
+    color: #fff !important;
+    padding: 9px 22px;
+    border-radius: 50px;
+    font-size: 0.85rem !important;
+    font-weight: 600;
+    transition: background 0.2s !important;
+  }
+  .nav-cta:hover { background: var(--accent-dark) !important; }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+    padding-top: 80px;
+  }
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 80% 60% at 60% 40%, rgba(200, 119, 58, 0.12) 0%, transparent 60%),
+      radial-gradient(ellipse 50% 80% at 20% 70%, rgba(200, 119, 58, 0.06) 0%, transparent 50%),
+      linear-gradient(160deg, #0f0d0b 0%, #1a1410 50%, #0f0d0b 100%);
+  }
+  .hero-topography {
+    position: absolute;
+    inset: 0;
+    opacity: 0.04;
+    background-image:
+      repeating-linear-gradient(0deg, transparent, transparent 38px, rgba(200,119,58,0.6) 38px, rgba(200,119,58,0.6) 39px),
+      repeating-linear-gradient(90deg, transparent, transparent 38px, rgba(200,119,58,0.3) 38px, rgba(200,119,58,0.3) 39px);
+    mask-image: radial-gradient(ellipse 80% 80% at 50% 50%, black 30%, transparent 80%);
+  }
+  .hero-content {
+    position: relative;
+    z-index: 2;
+    max-width: 680px;
+  }
+  .hero-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 0.75rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--accent-light);
+    margin-bottom: 28px;
+    font-weight: 600;
+  }
+  .hero-eyebrow::before {
+    content: '';
+    display: block;
+    width: 28px;
+    height: 1px;
+    background: var(--accent-light);
+  }
+  .hero h1 {
+    font-family: var(--font-serif);
+    font-size: clamp(2.8rem, 6vw, 5rem);
+    line-height: 1.1;
+    font-weight: normal;
+    color: var(--fg);
+    margin-bottom: 24px;
+    letter-spacing: -0.01em;
+  }
+  .hero h1 em {
+    font-style: italic;
+    color: var(--accent-light);
+  }
+  .hero-sub {
+    font-size: 1.1rem;
+    color: var(--fg-muted);
+    margin-bottom: 44px;
+    max-width: 520px;
+    line-height: 1.75;
+  }
+  .hero-cta-group {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    flex-wrap: wrap;
+  }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 14px 32px;
+    border-radius: 50px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    letter-spacing: 0.03em;
+    text-decoration: none;
+    cursor: pointer;
+    border: none;
+    transition: transform 0.2s, box-shadow 0.2s, background 0.2s;
+  }
+  .btn-primary {
+    background: var(--accent);
+    color: #fff;
+    box-shadow: 0 4px 24px rgba(200, 119, 58, 0.35);
+  }
+  .btn-primary:hover {
+    background: var(--accent-dark);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 32px rgba(200, 119, 58, 0.45);
+  }
+  .btn-ghost {
+    background: transparent;
+    color: var(--fg);
+    border: 1px solid var(--border);
+  }
+  .btn-ghost:hover {
+    border-color: var(--fg-muted);
+    transform: translateY(-2px);
+  }
+  .hero-social-proof {
+    margin-top: 64px;
+    display: flex;
+    align-items: center;
+    gap: 32px;
+    padding-top: 32px;
+    border-top: 1px solid var(--border);
+    flex-wrap: wrap;
+  }
+  .proof-item { text-align: left; }
+  .proof-number {
+    font-family: var(--font-serif);
+    font-size: 1.8rem;
+    color: var(--accent-light);
+    font-style: italic;
+  }
+  .proof-label {
+    font-size: 0.75rem;
+    color: var(--fg-muted);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    margin-top: 2px;
+  }
+  .proof-divider {
+    width: 1px;
+    height: 40px;
+    background: var(--border);
+  }
+
+  /* ── ORIGIN SHOWCASE ── */
+  .origins-section {
+    background: var(--surface);
+    position: relative;
+    overflow: hidden;
+  }
+  .origins-section::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--accent), transparent);
+    opacity: 0.4;
+  }
+  .section-label {
+    font-size: 0.72rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--accent);
+    font-weight: 700;
+    margin-bottom: 16px;
+  }
+  .section-title {
+    font-family: var(--font-serif);
+    font-size: clamp(1.8rem, 4vw, 2.8rem);
+    font-weight: normal;
+    line-height: 1.2;
+    color: var(--fg);
+    margin-bottom: 16px;
+  }
+  .section-title em {
+    font-style: italic;
+    color: var(--accent-light);
+  }
+  .section-sub {
+    color: var(--fg-muted);
+    max-width: 540px;
+    font-size: 1rem;
+    line-height: 1.7;
+  }
+  .origins-header {
+    text-align: center;
+    margin-bottom: 64px;
+  }
+  .origins-header .section-sub {
+    margin: 0 auto;
+  }
+
+  .origins-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2px;
+    background: var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+  }
+  .origin-card {
+    background: var(--surface);
+    padding: 40px 36px;
+    position: relative;
+    transition: background 0.3s;
+    cursor: default;
+  }
+  .origin-card:hover { background: #211d18; }
+  .origin-flag {
+    font-size: 2.2rem;
+    margin-bottom: 20px;
+    display: block;
+  }
+  .origin-region {
+    font-size: 0.68rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 8px;
+    font-weight: 700;
+  }
+  .origin-name {
+    font-family: var(--font-serif);
+    font-size: 1.4rem;
+    color: var(--fg);
+    margin-bottom: 12px;
+  }
+  .origin-desc {
+    font-size: 0.875rem;
+    color: var(--fg-muted);
+    line-height: 1.65;
+    margin-bottom: 24px;
+  }
+  .origin-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .tag {
+    background: rgba(200, 119, 58, 0.1);
+    border: 1px solid rgba(200, 119, 58, 0.25);
+    color: var(--accent-light);
+    font-size: 0.72rem;
+    letter-spacing: 0.06em;
+    padding: 4px 12px;
+    border-radius: 50px;
+    text-transform: uppercase;
+    font-weight: 600;
+  }
+  .origin-elevation {
+    position: absolute;
+    top: 20px; right: 24px;
+    font-size: 0.72rem;
+    color: var(--fg-muted);
+    letter-spacing: 0.06em;
+  }
+
+  /* ── HOW IT WORKS ── */
+  .how-section { background: var(--bg); }
+  .how-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: center;
+  }
+  .how-steps { }
+  .step {
+    display: flex;
+    gap: 24px;
+    padding: 28px 0;
+    border-bottom: 1px solid var(--border);
+    position: relative;
+  }
+  .step:last-child { border-bottom: none; }
+  .step-num {
+    font-family: var(--font-serif);
+    font-size: 2.5rem;
+    color: var(--border);
+    line-height: 1;
+    flex-shrink: 0;
+    width: 48px;
+    font-style: italic;
+    transition: color 0.3s;
+  }
+  .step:hover .step-num { color: var(--accent); }
+  .step-body {}
+  .step-title {
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--fg);
+    margin-bottom: 6px;
+    letter-spacing: 0.01em;
+  }
+  .step-desc {
+    font-size: 0.875rem;
+    color: var(--fg-muted);
+    line-height: 1.65;
+  }
+  .how-visual {
+    position: relative;
+  }
+  .how-card-stack {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 4/5;
+    max-width: 400px;
+    margin: 0 auto;
+  }
+  .stack-card {
+    position: absolute;
+    border-radius: 16px;
+    padding: 32px;
+  }
+  .stack-card-bg {
+    inset: 0;
+    background: linear-gradient(135deg, #2a2218, #1a1410);
+    border: 1px solid var(--border);
+    transform: rotate(-4deg);
+    top: 5%; left: 5%; right: 5%; bottom: 5%;
+  }
+  .stack-card-mid {
+    inset: 0;
+    background: linear-gradient(135deg, #2e2518, #1e1a12);
+    border: 1px solid rgba(200, 119, 58, 0.15);
+    transform: rotate(-1.5deg);
+    top: 2%; left: 2%; right: 2%; bottom: 2%;
+  }
+  .stack-card-top {
+    inset: 0;
+    background: linear-gradient(145deg, #332a1c, #201a10);
+    border: 1px solid rgba(200, 119, 58, 0.3);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .card-top-label {
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--accent);
+    font-weight: 700;
+  }
+  .card-coffee-name {
+    font-family: var(--font-serif);
+    font-size: 1.6rem;
+    color: var(--fg);
+    font-style: italic;
+    line-height: 1.2;
+    margin-top: 8px;
+  }
+  .card-details {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .card-detail-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.8rem;
+    color: var(--fg-muted);
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--border);
+  }
+  .card-detail-row:last-child { border-bottom: none; }
+  .card-detail-row strong { color: var(--fg); font-weight: 600; }
+  .card-bean-art {
+    font-size: 3rem;
+    text-align: center;
+    display: block;
+    margin: 16px 0;
+    opacity: 0.7;
+  }
+
+  /* ── FEATURES ── */
+  .features-section {
+    background: var(--surface);
+    position: relative;
+  }
+  .features-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+    background: var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+    margin-top: 64px;
+  }
+  .feature-cell {
+    background: var(--surface);
+    padding: 44px 36px;
+    transition: background 0.3s;
+  }
+  .feature-cell:hover { background: #211d18; }
+  .feature-icon {
+    width: 48px; height: 48px;
+    background: rgba(200, 119, 58, 0.12);
+    border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.3rem;
+    margin-bottom: 24px;
+    border: 1px solid rgba(200, 119, 58, 0.2);
+    transition: background 0.3s, border-color 0.3s;
+  }
+  .feature-cell:hover .feature-icon {
+    background: rgba(200, 119, 58, 0.2);
+    border-color: rgba(200, 119, 58, 0.4);
+  }
+  .feature-title {
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--fg);
+    margin-bottom: 10px;
+    letter-spacing: 0.01em;
+  }
+  .feature-desc {
+    font-size: 0.875rem;
+    color: var(--fg-muted);
+    line-height: 1.7;
+  }
+
+  /* ── PRICING ── */
+  .pricing-section { background: var(--bg); }
+  .pricing-header { text-align: center; margin-bottom: 60px; }
+  .pricing-toggle {
+    display: inline-flex;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 50px;
+    padding: 4px;
+    margin-top: 28px;
+    gap: 4px;
+  }
+  .toggle-btn {
+    padding: 8px 24px;
+    border-radius: 50px;
+    border: none;
+    font-size: 0.82rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s, color 0.2s;
+    letter-spacing: 0.04em;
+    background: transparent;
+    color: var(--fg-muted);
+  }
+  .toggle-btn.active {
+    background: var(--accent);
+    color: #fff;
+  }
+  .pricing-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    align-items: stretch;
+  }
+  .pricing-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 40px 36px;
+    position: relative;
+    transition: transform 0.25s, box-shadow 0.25s, border-color 0.25s;
+  }
+  .pricing-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 40px rgba(0,0,0,0.4);
+  }
+  .pricing-card.featured {
+    border-color: var(--accent);
+    background: linear-gradient(145deg, #261e13, #1a1610);
+    box-shadow: 0 0 0 1px rgba(200, 119, 58, 0.3), 0 8px 40px rgba(200, 119, 58, 0.12);
+  }
+  .pricing-card.featured:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 0 0 1px rgba(200, 119, 58, 0.4), 0 16px 50px rgba(200, 119, 58, 0.2);
+  }
+  .featured-badge {
+    position: absolute;
+    top: -13px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: var(--accent);
+    color: #fff;
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    padding: 4px 18px;
+    border-radius: 50px;
+    white-space: nowrap;
+  }
+  .plan-tier {
+    font-size: 0.7rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--accent);
+    font-weight: 700;
+    margin-bottom: 12px;
+  }
+  .plan-name {
+    font-family: var(--font-serif);
+    font-size: 1.7rem;
+    color: var(--fg);
+    margin-bottom: 6px;
+    font-style: italic;
+  }
+  .plan-sub {
+    font-size: 0.82rem;
+    color: var(--fg-muted);
+    margin-bottom: 32px;
+    line-height: 1.5;
+  }
+  .plan-price {
+    margin-bottom: 32px;
+    padding-bottom: 32px;
+    border-bottom: 1px solid var(--border);
+  }
+  .price-amount {
+    font-family: var(--font-serif);
+    font-size: 3rem;
+    color: var(--fg);
+    line-height: 1;
+  }
+  .price-amount sup {
+    font-size: 1.2rem;
+    vertical-align: top;
+    margin-top: 8px;
+    display: inline-block;
+    font-family: var(--font-sans);
+    color: var(--fg-muted);
+    font-style: normal;
+  }
+  .price-period {
+    font-size: 0.82rem;
+    color: var(--fg-muted);
+    margin-top: 4px;
+  }
+  .plan-features {
+    list-style: none;
+    margin-bottom: 36px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .plan-features li {
+    font-size: 0.875rem;
+    color: var(--fg-muted);
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    line-height: 1.5;
+  }
+  .plan-features li::before {
+    content: '✓';
+    color: var(--accent);
+    font-weight: 700;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+  .plan-features li.muted-feature { opacity: 0.4; }
+  .plan-features li.muted-feature::before { content: '—'; color: var(--fg-muted); }
+  .pricing-note {
+    text-align: center;
+    margin-top: 36px;
+    font-size: 0.82rem;
+    color: var(--fg-muted);
+  }
+
+  /* ── TESTIMONIALS ── */
+  .testimonials-section {
+    background: var(--surface);
+    position: relative;
+    overflow: hidden;
+  }
+  .testimonials-section::after {
+    content: '"';
+    position: absolute;
+    font-family: var(--font-serif);
+    font-size: 40rem;
+    color: rgba(200, 119, 58, 0.025);
+    top: -60px;
+    left: -20px;
+    line-height: 1;
+    pointer-events: none;
+    user-select: none;
+  }
+  .testimonials-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    margin-top: 64px;
+  }
+  .testimonial-card {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 36px 32px;
+    position: relative;
+    transition: transform 0.25s, border-color 0.25s;
+  }
+  .testimonial-card:hover {
+    transform: translateY(-3px);
+    border-color: rgba(200, 119, 58, 0.3);
+  }
+  .stars {
+    color: var(--accent);
+    font-size: 0.9rem;
+    letter-spacing: 2px;
+    margin-bottom: 20px;
+  }
+  .testimonial-text {
+    font-size: 0.9rem;
+    color: var(--fg);
+    line-height: 1.75;
+    margin-bottom: 28px;
+    font-style: italic;
+  }
+  .testimonial-author {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+  .author-avatar {
+    width: 40px; height: 40px;
+    border-radius: 50%;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1rem;
+    flex-shrink: 0;
+  }
+  .author-name {
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--fg);
+  }
+  .author-meta {
+    font-size: 0.75rem;
+    color: var(--fg-muted);
+    margin-top: 2px;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--bg);
+    border-top: 1px solid var(--border);
+    padding: 72px 0 40px;
+  }
+  .footer-top {
+    display: grid;
+    grid-template-columns: 1.8fr 1fr 1fr 1fr;
+    gap: 48px;
+    margin-bottom: 56px;
+  }
+  .footer-brand {}
+  .footer-logo {
+    font-family: var(--font-serif);
+    font-size: 1.3rem;
+    color: var(--fg);
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .footer-tagline {
+    font-size: 0.875rem;
+    color: var(--fg-muted);
+    line-height: 1.7;
+    max-width: 280px;
+    margin-bottom: 24px;
+  }
+  .footer-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(200, 119, 58, 0.08);
+    border: 1px solid rgba(200, 119, 58, 0.2);
+    border-radius: 50px;
+    padding: 8px 18px;
+    font-size: 0.75rem;
+    color: var(--accent-light);
+    letter-spacing: 0.06em;
+  }
+  .footer-col-title {
+    font-size: 0.7rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--fg);
+    font-weight: 700;
+    margin-bottom: 20px;
+  }
+  .footer-links {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .footer-links a {
+    text-decoration: none;
+    font-size: 0.875rem;
+    color: var(--fg-muted);
+    transition: color 0.2s;
+  }
+  .footer-links a:hover { color: var(--fg); }
+  .footer-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 32px;
+    border-top: 1px solid var(--border);
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+  .footer-copy {
+    font-size: 0.8rem;
+    color: var(--fg-muted);
+  }
+  .footer-legal {
+    display: flex;
+    gap: 24px;
+  }
+  .footer-legal a {
+    font-size: 0.8rem;
+    color: var(--fg-muted);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+  .footer-legal a:hover { color: var(--fg); }
+
+  /* ── SCROLL ANIMATIONS ── */
+  .reveal {
+    opacity: 1;
+    transform: translateY(0);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+  .reveal.hidden {
+    opacity: 0;
+    transform: translateY(28px);
+  }
+
+  /* ── MEDIA QUERIES ── */
+  @media (max-width: 900px) {
+    .nav-links { display: none; }
+    .how-grid { grid-template-columns: 1fr; }
+    .how-card-stack { max-width: 340px; }
+    .features-grid { grid-template-columns: 1fr; }
+    .pricing-grid { grid-template-columns: 1fr; }
+    .testimonials-grid { grid-template-columns: 1fr; }
+    .footer-top { grid-template-columns: 1fr 1fr; }
+    .origins-grid { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 600px) {
+    .section { padding: 64px 0; }
+    .hero h1 { font-size: 2.4rem; }
+    .footer-top { grid-template-columns: 1fr; }
+    .footer-bottom { flex-direction: column; align-items: flex-start; }
+    .hero-social-proof { gap: 20px; }
+    .proof-divider { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ── NAVIGATION ── -->
+<nav id="mainNav">
+  <div class="container nav-inner">
+    <a href="#" class="nav-logo">
+      <div class="nav-logo-mark">T</div>
+      Terrain Coffee
+    </a>
+    <ul class="nav-links">
+      <li><a href="#origins">Origins</a></li>
+      <li><a href="#how">How it Works</a></li>
+      <li><a href="#pricing">Pricing</a></li>
+      <li><a href="#pricing" class="nav-cta">Start Subscription</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- ── HERO ── -->
+<section class="hero" id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-topography"></div>
+  <div class="container">
+    <div class="hero-content">
+      <div class="hero-eyebrow">Single Origin Coffee Subscriptions</div>
+      <h1>Coffee shaped by<br><em>land, elevation,</em><br>and season.</h1>
+      <p class="hero-sub">Every bag in your Terrain subscription is a direct dispatch from a single farm — traceable to its hillside, harvest, and the hands that tended it. No blends. No guesswork. Just place in a cup.</p>
+      <div class="hero-cta-group">
+        <a href="#pricing" class="btn btn-primary">
+          Begin Your Journey
+          <span>→</span>
+        </a>
+        <a href="#origins" class="btn btn-ghost">Explore Origins</a>
+      </div>
+      <div class="hero-social-proof">
+        <div class="proof-item">
+          <div class="proof-number">14+</div>
+          <div class="proof-label">Active Origins</div>
+        </div>
+        <div class="proof-divider"></div>
+        <div class="proof-item">
+          <div class="proof-number">4,200+</div>
+          <div class="proof-label">Subscribers</div>
+        </div>
+        <div class="proof-divider"></div>
+        <div class="proof-item">
+          <div class="proof-number">100%</div>
+          <div class="proof-label">Direct Trade</div>
+        </div>
+        <div class="proof-divider"></div>
+        <div class="proof-item">
+          <div class="proof-number">2-day</div>
+          <div class="proof-label">Roast-to-Ship</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── ORIGINS ── -->
+<section class="origins-section section" id="origins">
+  <div class="container">
+    <div class="origins-header reveal">
+      <div class="section-label">Current Rotation</div>
+      <h2 class="section-title">Coffees from <em>distinct terrains</em></h2>
+      <p class="section-sub">Our sourcing team travels seasonally to select micro-lots that express their geography — altitude, soil, and processing all intact.</p>
+    </div>
+    <div class="origins-grid">
+      <div class="origin-card reveal">
+        <span class="origin-flag">🇪🇹</span>
+        <div class="origin-elevation">2,200m</div>
+        <div class="origin-region">Africa · Ethiopia</div>
+        <div class="origin-name">Yirgacheffe Kochere</div>
+        <p class="origin-desc">Washed natural process from a cooperative of 340 smallholders in the Gedeo highlands. Jasmine florals over a body of stone fruit and lemon verbena.</p>
+        <div class="origin-tags">
+          <span class="tag">Floral</span>
+          <span class="tag">Citrus</span>
+          <span class="tag">Bright</span>
+        </div>
+      </div>
+      <div class="origin-card reveal">
+        <span class="origin-flag">🇨🇴</span>
+        <div class="origin-elevation">1,850m</div>
+        <div class="origin-region">Americas · Colombia</div>
+        <div class="origin-name">Huila Los Pinos</div>
+        <p class="origin-desc">A single-family farm on volcanic slopes above San Agustín. Honey-processed Caturra delivers molasses sweetness with a lingering hazelnut finish.</p>
+        <div class="origin-tags">
+          <span class="tag">Honey</span>
+          <span class="tag">Caramel</span>
+          <span class="tag">Smooth</span>
+        </div>
+      </div>
+      <div class="origin-card reveal">
+        <span class="origin-flag">🇯🇵</span>
+        <div class="origin-elevation">600m</div>
+        <div class="origin-region">Asia-Pacific · Japan</div>
+        <div class="origin-name">Kyushu Yame Hillside</div>
+        <p class="origin-desc">Rare Japanese-grown Typica from fog-shrouded hillsides in Fukuoka prefecture. Silky texture, restrained sweetness, umami undertones.</p>
+        <div class="origin-tags">
+          <span class="tag">Delicate</span>
+          <span class="tag">Umami</span>
+          <span class="tag">Rare</span>
+        </div>
+      </div>
+      <div class="origin-card reveal">
+        <span class="origin-flag">🇬🇹</span>
+        <div class="origin-elevation">1,600m</div>
+        <div class="origin-region">Americas · Guatemala</div>
+        <div class="origin-name">Acatenango Finca Miramundo</div>
+        <p class="origin-desc">Grown in the shadow of a dormant volcano, this natural-processed Bourbon carries dark chocolate depth with a finish of dried cherry and pipe tobacco.</p>
+        <div class="origin-tags">
+          <span class="tag">Chocolate</span>
+          <span class="tag">Dark Fruit</span>
+          <span class="tag">Complex</span>
+        </div>
+      </div>
+      <div class="origin-card reveal">
+        <span class="origin-flag">🇰🇪</span>
+        <div class="origin-elevation">1,900m</div>
+        <div class="origin-region">Africa · Kenya</div>
+        <div class="origin-name">Kirinyaga AB Peaberry</div>
+        <p class="origin-desc">Wet-willed at a small cooperative near Mount Kenya. Intensely aromatic — blackcurrant, tamarind, and a clean wine-like acidity that lingers for minutes.</p>
+        <div class="origin-tags">
+          <span class="tag">Winey</span>
+          <span class="tag">Blackcurrant</span>
+          <span class="tag">Intense</span>
+        </div>
+      </div>
+      <div class="origin-card reveal">
+        <span class="origin-flag">🇮🇩</span>
+        <div class="origin-elevation">1,400m</div>
+        <div class="origin-region">Asia-Pacific · Indonesia</div>
+        <div class="origin-name">Flores Bajawa Natural</div>
+        <p class="origin-desc">Wet-hulled on the island of Flores using traditional Giling Basah. Earthy and full-bodied — aged cedar, spiced plum, and a buttery mouthfeel.</p>
+        <div class="origin-tags">
+          <span class="tag">Earthy</span>
+          <span class="tag">Full Body</span>
+          <span class="tag">Spiced</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── HOW IT WORKS ── -->
+<section class="how-section section" id="how">
+  <div class="container">
+    <div class="how-grid">
+      <div class="how-steps">
+        <div class="reveal">
+          <div class="section-label">The Process</div>
+          <h2 class="section-title">From hillside<br>to <em>your doorstep</em></h2>
+          <p class="section-sub" style="margin-bottom:48px;">We cut out every middleman between the farmer and your grinder. Here's how a Terrain subscription works.</p>
+        </div>
+        <div class="step reveal">
+          <div class="step-num">01</div>
+          <div class="step-body">
+            <div class="step-title">Tell us how you drink it</div>
+            <p class="step-desc">Choose your grind preference, brew method, and flavor direction — bold &amp; earthy to bright &amp; floral. We match each month's origin accordingly.</p>
+          </div>
+        </div>
+        <div class="step reveal">
+          <div class="step-num">02</div>
+          <div class="step-body">
+            <div class="step-title">We source &amp; roast to order</div>
+            <p class="step-desc">Each bag is roasted within 48 hours of shipment. No sitting in warehouses. Your coffee ships at peak aromatic complexity.</p>
+          </div>
+        </div>
+        <div class="step reveal">
+          <div class="step-num">03</div>
+          <div class="step-body">
+            <div class="step-title">Receive with full provenance</div>
+            <p class="step-desc">Every shipment includes a detailed origin card — farm coordinates, farmer profile, processing notes, and tasting guidance.</p>
+          </div>
+        </div>
+        <div class="step reveal">
+          <div class="step-num">04</div>
+          <div class="step-body">
+            <div class="step-title">Refine your palate over time</div>
+            <p class="step-desc">Rate your coffees. We learn your terrain preferences and evolve your rotation. The longer you subscribe, the more dialed-in it gets.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="how-visual reveal">
+        <div class="how-card-stack">
+          <div class="stack-card stack-card-bg"></div>
+          <div class="stack-card stack-card-mid"></div>
+          <div class="stack-card stack-card-top">
+            <div>
+              <div class="card-top-label">This Month's Terrain</div>
+              <div class="card-coffee-name">Yirgacheffe<br>Kochere Natural</div>
+            </div>
+            <span class="card-bean-art">☕</span>
+            <div class="card-details">
+              <div class="card-detail-row">
+                <span>Origin</span>
+                <strong>Ethiopia</strong>
+              </div>
+              <div class="card-detail-row">
+                <span>Elevation</span>
+                <strong>2,200m</strong>
+              </div>
+              <div class="card-detail-row">
+                <span>Process</span>
+                <strong>Natural</strong>
+              </div>
+              <div class="card-detail-row">
+                <span>Roast Date</span>
+                <strong>2 days ago</strong>
+              </div>
+              <div class="card-detail-row">
+                <span>Notes</span>
+                <strong>Jasmine · Peach · Lemon</strong>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── FEATURES ── -->
+<section class="features-section section">
+  <div class="container">
+    <div class="reveal">
+      <div class="section-label">Why Terrain</div>
+      <h2 class="section-title">Built for the<br><em>genuinely curious</em></h2>
+    </div>
+    <div class="features-grid">
+      <div class="feature-cell reveal">
+        <div class="feature-icon">🗺</div>
+        <div class="feature-title">True Single Origin</div>
+        <p class="feature-desc">Not "single origin blend" — each bag is one farm, one harvest, one lot. You can look up the exact GPS coordinates of where your coffee grew.</p>
+      </div>
+      <div class="feature-cell reveal">
+        <div class="feature-icon">⚡</div>
+        <div class="feature-title">48-Hour Freshness Promise</div>
+        <p class="feature-desc">We roast only after your order is confirmed. Coffee ships within two days of roasting — not two months. Taste the difference.</p>
+      </div>
+      <div class="feature-cell reveal">
+        <div class="feature-icon">🤝</div>
+        <div class="feature-title">Direct Trade, Always</div>
+        <p class="feature-desc">Farmers in our network earn 40–60% above commodity market rates. We publish the exact price paid per farm on every origin card.</p>
+      </div>
+      <div class="feature-cell reveal">
+        <div class="feature-icon">🎛</div>
+        <div class="feature-title">Your Grinder, Your Way</div>
+        <p class="feature-desc">Whole bean, or dialed in for espresso, pour-over, French press, or AeroPress. We grind to spec for your exact setup, or leave it whole.</p>
+      </div>
+      <div class="feature-cell reveal">
+        <div class="feature-icon">📖</div>
+        <div class="feature-title">Deep Provenance Notes</div>
+        <p class="feature-desc">Every shipment includes 8+ pages of origin documentation — written by our sourcing team in the field, not a marketing department.</p>
+      </div>
+      <div class="feature-cell reveal">
+        <div class="feature-icon">🔄</div>
+        <div class="feature-title">Pause, Skip, or Cancel Freely</div>
+        <p class="feature-desc">Going traveling? Pause anytime. Don't like a particular origin style? Skip it. No lock-ins, no retention scripts, no guilt. Just great coffee.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── PRICING ── -->
+<section class="pricing-section section" id="pricing">
+  <div class="container">
+    <div class="pricing-header reveal">
+      <div class="section-label">Subscriptions</div>
+      <h2 class="section-title">Choose your <em>terrain</em></h2>
+      <p class="section-sub" style="margin: 0 auto; max-width: 480px;">All plans include free shipping, origin documentation, and our 30-day first-bag guarantee. Cancel anytime.</p>
+      <div class="pricing-toggle">
+        <button class="toggle-btn active" id="toggleMonthly">Monthly</button>
+        <button class="toggle-btn" id="toggleBiweekly">Bi-weekly</button>
+      </div>
+    </div>
+    <div class="pricing-grid">
+      <!-- Explorer -->
+      <div class="pricing-card reveal">
+        <div class="plan-tier">Explorer</div>
+        <div class="plan-name">Foothills</div>
+        <p class="plan-sub">One origin per month. The perfect introduction to traceable, terroir-driven coffee.</p>
+        <div class="plan-price">
+          <div class="price-amount"><sup>$</sup><span class="price-val" data-monthly="22" data-biweekly="19">22</span></div>
+          <div class="price-period">per delivery · 200g bag</div>
+        </div>
+        <ul class="plan-features">
+          <li>1 single-origin bag per month</li>
+          <li>Grind preference included</li>
+          <li>4-page origin card</li>
+          <li>Free shipping</li>
+          <li class="muted-feature">Reserve micro-lots</li>
+          <li class="muted-feature">Curated pairings</li>
+          <li class="muted-feature">Farmer direct messaging</li>
+        </ul>
+        <a href="#" class="btn btn-ghost" style="width:100%; justify-content:center;">Start Foothills</a>
+      </div>
+
+      <!-- Featured -->
+      <div class="pricing-card featured reveal">
+        <div class="featured-badge">Most Popular</div>
+        <div class="plan-tier">Adventurer</div>
+        <div class="plan-name">Summit</div>
+        <p class="plan-sub">Two origins per month, including access to our seasonal reserve micro-lots.</p>
+        <div class="plan-price">
+          <div class="price-amount"><sup>$</sup><span class="price-val" data-monthly="42" data-biweekly="38">42</span></div>
+          <div class="price-period">per delivery · 2 × 200g bags</div>
+        </div>
+        <ul class="plan-features">
+          <li>2 single-origin bags per month</li>
+          <li>Grind preference included</li>
+          <li>8-page origin documentation</li>
+          <li>Free shipping</li>
+          <li>Reserve micro-lot access</li>
+          <li>Seasonal brew pairings</li>
+          <li class="muted-feature">Farmer direct messaging</li>
+        </ul>
+        <a href="#" class="btn btn-primary" style="width:100%; justify-content:center;">Start Summit</a>
+      </div>
+
+      <!-- Collector -->
+      <div class="pricing-card reveal">
+        <div class="plan-tier">Collector</div>
+        <div class="plan-name">Expedition</div>
+        <p class="plan-sub">Four origins per month plus exclusive lots never listed publicly — for the deeply devoted.</p>
+        <div class="plan-price">
+          <div class="price-amount"><sup>$</sup><span class="price-val" data-monthly="78" data-biweekly="72">78</span></div>
+          <div class="price-period">per delivery · 4 × 200g bags</div>
+        </div>
+        <ul class="plan-features">
+          <li>4 single-origin bags per month</li>
+          <li>Grind preference included</li>
+          <li>Full origin dossier + map</li>
+          <li>Free priority shipping</li>
+          <li>Reserve micro-lot access</li>
+          <li>Curated food pairings</li>
+          <li>Direct farmer messaging</li>
+        </ul>
+        <a href="#" class="btn btn-ghost" style="width:100%; justify-content:center;">Start Expedition</a>
+      </div>
+    </div>
+    <p class="pricing-note reveal">🌱 &nbsp;5% of every subscription goes directly to the Terrain Farmer Fund — supporting shade-grown reforestation in growing regions.</p>
+  </div>
+</section>
+
+<!-- ── TESTIMONIALS ── -->
+<section class="testimonials-section section">
+  <div class="container">
+    <div class="reveal" style="text-align:center;">
+      <div class="section-label">From Subscribers</div>
+      <h2 class="section-title">What the terrain<br><em>tastes like to them</em></h2>
+    </div>
+    <div class="testimonials-grid">
+      <div class="testimonial-card reveal">
+        <div class="stars">★★★★★</div>
+        <p class="testimonial-text">"I've tried seven coffee subscriptions over four years. Terrain is the only one where I actually read the origin card before I brew. The Yirgacheffe they sent in March tasted like someone had dissolved a flower garden into water."</p>
+        <div class="testimonial-author">
+          <div class="author-avatar">☕</div>
+          <div>
+            <div class="author-name">Marcus H.</div>
+            <div class="author-meta">Summit subscriber · 14 months</div>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card reveal">
+        <div class="stars">★★★★★</div>
+        <p class="testimonial-text">"As a professional barista, I was skeptical another subscription could surprise me. The Kirinyaga AB peaberry was the most complex cup I've had in two years. I ended up buying an extra 2kg direct through them."</p>
+        <div class="testimonial-author">
+          <div class="author-avatar">🎯</div>
+          <div>
+            <div class="author-name">Priya S.</div>
+            <div class="author-meta">Expedition subscriber · 8 months</div>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card reveal">
+        <div class="stars">★★★★★</div>
+        <p class="testimonial-text">"Gave Terrain as a gift to my father who drinks generic grocery store coffee. He texted me after the first bag: 'I don't think I was drinking coffee before.' That was eight months ago. He's now on the Summit plan himself."</p>
+        <div class="testimonial-author">
+          <div class="author-avatar">🌿</div>
+          <div>
+            <div class="author-name">Lena W.</div>
+            <div class="author-meta">Gifted Foothills · converted family</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── FOOTER ── -->
+<footer>
+  <div class="container">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <div class="footer-logo">
+          <div class="nav-logo-mark" style="width:28px;height:28px;font-size:0.7rem;">T</div>
+          Terrain Coffee
+        </div>
+        <p class="footer-tagline">Single origin subscriptions for people who want to taste where their coffee was grown, not just how it was roasted.</p>
+        <div class="footer-badge">
+          ✦ &nbsp;Direct Trade Certified
+        </div>
+      </div>
+      <div>
+        <div class="footer-col-title">Subscriptions</div>
+        <ul class="footer-links">
+          <li><a href="#">Foothills Plan</a></li>
+          <li><a href="#">Summit Plan</a></li>
+          <li><a href="#">Expedition Plan</a></li>
+          <li><a href="#">Gift a Subscription</a></li>
+          <li><a href="#">Corporate Orders</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer-col-title">Origins</div>
+        <ul class="footer-links">
+          <li><a href="#">Ethiopia</a></li>
+          <li><a href="#">Colombia</a></li>
+          <li><a href="#">Kenya</a></li>
+          <li><a href="#">Guatemala</a></li>
+          <li><a href="#">Indonesia</a></li>
+          <li><a href="#">All Regions</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer-col-title">Company</div>
+        <ul class="footer-links">
+          <li><a href="#">Our Story</a></li>
+          <li><a href="#">Sourcing Philosophy</a></li>
+          <li><a href="#">Farmer Fund</a></li>
+          <li><a href="#">Brew Guides</a></li>
+          <li><a href="#">Field Journal</a></li>
+          <li><a href="#">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="footer-copy">© 2025 Terrain Coffee. Roasted to order. Shipped with care.</div>
+      <div class="footer-legal">
+        <a href="#">Privacy Policy</a>
+        <a href="#">Terms of Service</a>
+        <a href="#">Subscription Terms</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // ── Nav scroll effect
+  const nav = document.getElementById('mainNav');
+  window.addEventListener('scroll', () => {
+    nav.classList.toggle('scrolled', window.scrollY > 40);
+  }, { passive: true });
+
+  // ── Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.remove('hidden');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.08, rootMargin: '0px 0px -40px 0px' });
+
+  reveals.forEach((el, i) => {
+    el.classList.add('hidden');
+    el.style.transitionDelay = `${(i % 4) * 0.08}s`;
+    observer.observe(el);
+  });
+
+  // ── Pricing toggle
+  const monthlyBtn = document.getElementById('toggleMonthly');
+  const biweeklyBtn = document.getElementById('toggleBiweekly');
+  const priceVals = document.querySelectorAll('.price-val');
+
+  function setMode(mode) {
+    priceVals.forEach(el => {
+      el.textContent = el.dataset[mode];
+    });
+    if (mode === 'monthly') {
+      monthlyBtn.classList.add('active');
+      biweeklyBtn.classList.remove('active');
+    } else {
+      biweeklyBtn.classList.add('active');
+      monthlyBtn.classList.remove('active');
+    }
+  }
+
+  monthlyBtn.addEventListener('click', () => setMode('monthly'));
+  biweeklyBtn.addEventListener('click', () => setMode('biweekly'));
+
+  // ── Subtle card tilt on hover (desktop only)
+  if (window.matchMedia('(pointer: fine)').matches) {
+    document.querySelectorAll('.origin-card, .pricing-card, .testimonial-card').forEach(card => {
+      card.addEventListener('mousemove', e => {
+        const rect = card.getBoundingClientRect();
+        const x = (e.clientX - rect.left) / rect.width - 0.5;
+        const y = (e.clientY - rect.top) / rect.height - 0.5;
+        card.style.transform = `perspective(600px) rotateY(${x * 4}deg) rotateX(${-y * 4}deg) translateY(-3px)`;
+      });
+      card.addEventListener('mouseleave', () => {
+        card.style.transform = '';
+      });
+    });
+  }
+</script>
+</body>
+</html>
